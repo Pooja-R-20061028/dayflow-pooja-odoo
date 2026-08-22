@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Generate Payslips')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="df-page">
+    <div class="df-page-title">Generate Payslips</div>
+    <div class="df-page-subtitle">Runs payroll for every employee that has a salary structure set.</div>
+
+    <div class="df-card mb-4">
+        <form th:action="@{/payroll/admin/generate}" method="post" class="row g-3 align-items-end">
+            <div class="col-auto">
+                <label class="form-label">Month</label>
+                <input type="number" name="month" min="1" max="12" class="form-control" th:value="${currentMonth}" required>
+            </div>
+            <div class="col-auto">
+                <label class="form-label">Year</label>
+                <input type="number" name="year" class="form-control" th:value="${currentYear}" required>
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="df-btn">Run Payroll</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="alert alert-success" th:if="${count != null}" th:text="'Generated ' + ${count} + ' payslip(s) for ' + ${month} + '/' + ${year} + '.'"></div>
+
+    <div class="df-card" th:if="${payslips != null and !payslips.isEmpty()}">
+        <table class="table df-table mb-0">
+            <thead>
+            <tr><th>Employee</th><th class="text-end">Net Pay</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="p : ${payslips}">
+                <td th:text="${p.employee.fullName} + ' (' + ${p.employee.employeeCode} + ')'">Name</td>
+                <td class="text-end fw-bold" th:text="${p.netPay}">0</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

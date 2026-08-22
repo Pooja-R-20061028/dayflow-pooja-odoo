@@ -1,0 +1,30 @@
+HELP.md
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### Java ###
+*.class
+*.jar
+*.war
+
+### VS Code ###
+.vscode/
+.factorypath
+
+### IntelliJ / Eclipse ###
+.idea/
+*.iws
+*.iml
+*.ipr
+.classpath
+.project
+.settings/
+
+### macOS / OS junk ###
+.DS_Store
+
+### Logs / env ###
+*.log
+.env
