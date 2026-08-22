@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form_dayflow" model="ir.ui.view">
+        <field name="name">hr.employee.form.dayflow</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="oe_button_box" name="dayflow_buttons">
+                    <button name="action_view_leave_requests" type="object"
+                            class="oe_stat_button" icon="fa-calendar">
+                        <field name="leave_request_count" widget="statinfo" string="Leaves"/>
+                    </button>
+                </div>
+            </xpath>
+            <field name="job_title" position="after">
+                <field name="employee_code"/>
+                <field name="dayflow_role"/>
+                <field name="today_attendance_status" readonly="1"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_employee_list_dayflow" model="ir.ui.view">
+        <field name="name">hr.employee.list.dayflow</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter string="HR / Admin" name="dayflow_hr_role"
+                        domain="[('dayflow_role', '=', 'hr_officer')]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
