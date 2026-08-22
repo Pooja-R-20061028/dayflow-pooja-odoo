@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="leave_type_paid" model="hr.leave.type">
+        <field name="name">Paid Leave</field>
+        <field name="requires_allocation">no</field>
+    </record>
+    <record id="leave_type_sick" model="hr.leave.type">
+        <field name="name">Sick Leave</field>
+        <field name="requires_allocation">no</field>
+    </record>
+    <record id="leave_type_unpaid" model="hr.leave.type">
+        <field name="name">Unpaid Leave</field>
+        <field name="requires_allocation">no</field>
+    </record>
+</odoo>

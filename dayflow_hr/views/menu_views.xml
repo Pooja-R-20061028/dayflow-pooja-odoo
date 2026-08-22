@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_dayflow_root" name="Dayflow HR" sequence="10"
+              web_icon="dayflow_hr,static/description/icon.png"/>
+
+    <menuitem id="menu_dayflow_attendance" name="Attendance"
+              parent="menu_dayflow_root" sequence="10"
+              action="action_dayflow_attendance"/>
+
+    <menuitem id="menu_dayflow_leave" name="Leave Requests"
+              parent="menu_dayflow_root" sequence="20"
+              action="action_dayflow_leave"/>
+
+    <menuitem id="menu_dayflow_leave_approvals" name="Leave Approvals"
+              parent="menu_dayflow_root" sequence="30"
+              action="action_dayflow_leave_approvals"
+              groups="dayflow_hr.group_dayflow_hr_officer"/>
+</odoo>
