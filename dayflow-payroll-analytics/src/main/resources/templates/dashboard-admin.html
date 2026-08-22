@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Admin Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="df-page">
+    <div class="df-page-title">HR / Admin Dashboard</div>
+    <div class="df-page-subtitle">Payroll control and organization analytics.</div>
+
+    <div class="row g-3">
+        <div class="col-md-4">
+            <a href="/payroll/admin" class="df-quick-card">
+                <div class="df-quick-card-title">Payroll Control</div>
+                <div class="df-quick-card-desc">Set salary structures per employee</div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="/payroll/admin/generate" class="df-quick-card">
+                <div class="df-quick-card-title">Generate Payslips</div>
+                <div class="df-quick-card-desc">Run monthly payroll for all staff</div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="/analytics" class="df-quick-card">
+                <div class="df-quick-card-title">Analytics</div>
+                <div class="df-quick-card-desc">Headcount, attendance, payroll cost trends</div>
+            </a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

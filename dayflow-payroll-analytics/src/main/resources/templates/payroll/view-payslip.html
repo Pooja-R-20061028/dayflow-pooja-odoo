@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('My Payroll')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="df-page">
+    <div class="df-page-title">My Payroll</div>
+    <div class="df-page-subtitle" th:text="${employee.fullName} + ' &middot; ' + ${employee.employeeCode}">Employee</div>
+
+    <div class="df-card mb-4" th:if="${structure != null}">
+        <h6 class="text-muted mb-3">Current Salary Structure</h6>
+        <div class="row text-center">
+            <div class="col"><div class="df-stat-value" th:text="${structure.basic}">0</div><div class="df-stat-label">Basic</div></div>
+            <div class="col"><div class="df-stat-value" th:text="${structure.hra}">0</div><div class="df-stat-label">HRA</div></div>
+            <div class="col"><div class="df-stat-value" th:text="${structure.allowances}">0</div><div class="df-stat-label">Allowances</div></div>
+            <div class="col"><div class="df-stat-value" th:text="${structure.deductions}">0</div><div class="df-stat-label">Deductions</div></div>
+            <div class="col"><div class="df-stat-value" th:text="${structure.net}">0</div><div class="df-stat-label">Net / Month</div></div>
+        </div>
+    </div>
+    <div class="df-card mb-4" th:if="${structure == null}">
+        <p class="text-muted mb-0">Your salary structure hasn't been set by HR yet.</p>
+    </div>
+
+    <h6 class="text-muted mb-2">Payslip History</h6>
+    <div class="df-card">
+        <table class="table df-table mb-0" th:if="${!payslips.isEmpty()}">
+            <thead>
+            <tr>
+                <th>Month</th>
+                <th class="text-end">Basic</th>
+                <th class="text-end">HRA</th>
+                <th class="text-end">Allowances</th>
+                <th class="text-end">Deductions</th>
+                <th class="text-end">Net Pay</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="p : ${payslips}">
+                <td th:text="${p.month} + '/' + ${p.year}">1/2026</td>
+                <td class="text-end" th:text="${p.basic}">0</td>
+                <td class="text-end" th:text="${p.hra}">0</td>
+                <td class="text-end" th:text="${p.allowances}">0</td>
+                <td class="text-end" th:text="${p.deductions}">0</td>
+                <td class="text-end fw-bold" th:text="${p.netPay}">0</td>
+            </tr>
+            </tbody>
+        </table>
+        <p class="text-muted mb-0" th:if="${payslips.isEmpty()}">No payslips generated yet.</p>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,203 @@
+/*
+  Dayflow — flat, solid-color design system.
+  No gradients, no glows, no decorative shapes: clean blocks of color,
+  clear type hierarchy, generous spacing.
+*/
+
+:root {
+    --df-navy: #16324f;
+    --df-navy-dark: #0f2338;
+    --df-teal: #1f8a70;
+    --df-amber: #d98e2f;
+    --df-red: #c0392b;
+    --df-bg: #f4f6f8;
+    --df-card: #ffffff;
+    --df-border: #e1e6ea;
+    --df-text: #1c2b36;
+    --df-text-muted: #5b6b76;
+}
+
+body {
+    background: var(--df-bg);
+    color: var(--df-text);
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ---- Navbar ---- */
+.df-navbar {
+    background: var(--df-navy);
+    padding: 14px 0;
+}
+.df-navbar .navbar-brand {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.3rem;
+    letter-spacing: 0.5px;
+}
+.df-navbar .nav-link {
+    color: #cfd9e0;
+    font-weight: 500;
+    margin: 0 4px;
+}
+.df-navbar .nav-link:hover {
+    color: #ffffff;
+}
+.df-btn-outline {
+    border: 1px solid #cfd9e0;
+    color: #ffffff;
+    background: transparent;
+    font-weight: 500;
+}
+.df-btn-outline:hover {
+    background: var(--df-navy-dark);
+    color: #ffffff;
+}
+
+/* ---- Layout ---- */
+.df-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+}
+.df-page-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+.df-page-subtitle {
+    color: var(--df-text-muted);
+    margin-bottom: 28px;
+}
+
+/* ---- Cards ---- */
+.df-card {
+    background: var(--df-card);
+    border: 1px solid var(--df-border);
+    border-radius: 6px;
+    padding: 20px;
+}
+.df-card + .df-card {
+    margin-top: 16px;
+}
+.df-stat {
+    background: var(--df-card);
+    border: 1px solid var(--df-border);
+    border-radius: 6px;
+    padding: 20px;
+    text-align: left;
+}
+.df-stat-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--df-navy);
+}
+.df-stat-label {
+    color: var(--df-text-muted);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+/* ---- Badges / status ---- */
+.df-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+.df-badge-approved { background: var(--df-teal); }
+.df-badge-pending  { background: var(--df-amber); }
+.df-badge-rejected { background: var(--df-red); }
+.df-badge-admin    { background: var(--df-navy); }
+.df-badge-employee { background: #6b7f8c; }
+
+/* ---- Buttons ---- */
+.df-btn {
+    background: var(--df-navy);
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    padding: 9px 18px;
+    font-weight: 600;
+}
+.df-btn:hover {
+    background: var(--df-navy-dark);
+    color: #ffffff;
+}
+.df-btn-teal {
+    background: var(--df-teal);
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    padding: 9px 18px;
+    font-weight: 600;
+}
+.df-btn-teal:hover {
+    background: #17705a;
+    color: #ffffff;
+}
+
+/* ---- Tables ---- */
+.df-table th {
+    color: var(--df-text-muted);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    border-bottom: 2px solid var(--df-border);
+}
+.df-table td {
+    vertical-align: middle;
+    border-bottom: 1px solid var(--df-border);
+}
+
+/* ---- Login ---- */
+.df-login-wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--df-navy);
+}
+.df-login-card {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 40px;
+    width: 100%;
+    max-width: 380px;
+}
+.df-login-title {
+    font-weight: 700;
+    font-size: 1.4rem;
+    margin-bottom: 2px;
+}
+.df-login-sub {
+    color: var(--df-text-muted);
+    margin-bottom: 24px;
+    font-size: 0.92rem;
+}
+
+/* ---- Quick-access cards ---- */
+.df-quick-card {
+    background: var(--df-card);
+    border: 1px solid var(--df-border);
+    border-radius: 6px;
+    padding: 22px;
+    text-decoration: none;
+    color: var(--df-text);
+    display: block;
+    transition: border-color 0.15s ease;
+}
+.df-quick-card:hover {
+    border-color: var(--df-navy);
+    color: var(--df-text);
+}
+.df-quick-card-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+.df-quick-card-desc {
+    color: var(--df-text-muted);
+    font-size: 0.88rem;
+}

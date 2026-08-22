@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/head :: head('Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="df-page">
+    <div class="df-page-title" th:text="'Welcome, ' + ${employee != null ? employee.fullName : 'Employee'}">Welcome</div>
+    <div class="df-page-subtitle">Here's your quick access for today.</div>
+
+    <div class="row g-3">
+        <div class="col-md-6 col-lg-3">
+            <a href="/payroll" class="df-quick-card">
+                <div class="df-quick-card-title">Payroll</div>
+                <div class="df-quick-card-desc">View your salary structure and payslips</div>
+            </a>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <a href="/analytics" class="df-quick-card">
+                <div class="df-quick-card-title">Analytics</div>
+                <div class="df-quick-card-desc">Org-wide attendance & leave insights</div>
+            </a>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <a href="#" class="df-quick-card">
+                <div class="df-quick-card-title">Profile</div>
+                <div class="df-quick-card-desc">Owned by Profile Management module</div>
+            </a>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <a href="#" class="df-quick-card">
+                <div class="df-quick-card-title">Leave Requests</div>
+                <div class="df-quick-card-desc">Owned by Leave module</div>
+            </a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

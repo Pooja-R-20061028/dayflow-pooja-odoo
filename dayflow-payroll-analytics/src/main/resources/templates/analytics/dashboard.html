@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Analytics')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="df-page">
+    <div class="df-page-title">Analytics & Reports</div>
+    <div class="df-page-subtitle">Organization-wide snapshot, refreshed on every visit.</div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="df-stat">
+                <div class="df-stat-value" th:text="${summary.totalEmployees}">0</div>
+                <div class="df-stat-label">Total Employees</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="df-stat">
+                <div class="df-stat-value" th:text="${summary.leaveApprovalRate} + '%'">0%</div>
+                <div class="df-stat-label">Leave Approval Rate</div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6">
+            <div class="df-stat">
+                <div class="df-stat-label mb-1">Lowest Attendance Depts</div>
+                <div th:each="d : ${summary.topAbsentDepartments}" class="fw-bold" th:text="${d}">Dept</div>
+                <div th:if="${summary.topAbsentDepartments.isEmpty()}" class="text-muted">No attendance data yet</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="df-card">
+                <h6 class="text-muted mb-3">Headcount by Department</h6>
+                <canvas id="headcountChart" height="220"></canvas>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="df-card">
+                <h6 class="text-muted mb-3">Attendance Rate by Department (last 30 days)</h6>
+                <canvas id="attendanceChart" height="220"></canvas>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="df-card">
+                <h6 class="text-muted mb-3">Leave Type Breakdown</h6>
+                <canvas id="leaveChart" height="220"></canvas>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="df-card">
+                <h6 class="text-muted mb-3">Monthly Payroll Cost (last 6 months)</h6>
+                <canvas id="payrollChart" height="220"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script th:inline="javascript">
+    const headcount = /*[[${summary.headcountByDepartment}]]*/ {};
+    const attendance = /*[[${summary.attendanceRateByDepartment}]]*/ {};
+    const leaveBreakdown = /*[[${summary.leaveTypeBreakdown}]]*/ {};
+    const payrollCost = /*[[${summary.monthlyPayrollCost}]]*/ {};
+
+    const flatColors = ['#16324f', '#1f8a70', '#d98e2f', '#6b7f8c', '#c0392b', '#3d6a8c'];
+
+    new Chart(document.getElementById('headcountChart'), {
+        type: 'bar',
+        data: {
+            labels: Object.keys(headcount),
+            datasets: [{ data: Object.values(headcount), backgroundColor: flatColors }]
+        },
+        options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+    });
+
+    new Chart(document.getElementById('attendanceChart'), {
+        type: 'bar',
+        data: {
+            labels: Object.keys(attendance),
+            datasets: [{ label: '% Present', data: Object.values(attendance), backgroundColor: '#1f8a70' }]
+        },
+        options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, max: 100 } } }
+    });
+
+    new Chart(document.getElementById('leaveChart'), {
+        type: 'doughnut',
+        data: {
+            labels: Object.keys(leaveBreakdown),
+            datasets: [{ data: Object.values(leaveBreakdown), backgroundColor: flatColors }]
+        },
+        options: { plugins: { legend: { position: 'bottom' } } }
+    });
+
+    new Chart(document.getElementById('payrollChart'), {
+        type: 'line',
+        data: {
+            labels: Object.keys(payrollCost),
+            datasets: [{ label: 'Net Payroll Cost', data: Object.values(payrollCost), borderColor: '#16324f', backgroundColor: '#16324f', tension: 0.2 }]
+        },
+        options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+    });
+</script>
+</body>
+</html>
